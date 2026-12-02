@@ -1,0 +1,174 @@
+{
+  "id": "AmsFacturaLeer01",
+  "name": "AM Shop · Leer factura con IA",
+  "nodes": [
+    {
+      "id": "fa0c001-0000-4000-8000-000000000001",
+      "name": "Recibir PDF por API",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "6d0f3b0e-2a51-4c1e-9a77-1f6a3c2b9e01",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "facturas/leer",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "notes": "POST multipart con el campo \"factura\" (PDF). Responde con los datos leídos, sin tocar el inventario. Lo usa la evaluación (eval/evaluar.mjs)."
+    },
+    {
+      "id": "fa0c001-0000-4000-8000-000000000002",
+      "name": "Llamado desde otro flujo",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "fa0c001-0000-4000-8000-000000000003",
+      "name": "Extraer texto del PDF",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        100
+      ],
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "factura",
+        "options": {}
+      }
+    },
+    {
+      "id": "fa0c001-0000-4000-8000-000000000004",
+      "name": "Preparar petición a la IA",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        100
+      ],
+      "parameters": {
+        "jsCode": "// El modelo solo transcribe: los montos vuelven como texto tal cual aparecen y el siguiente nodo los convierte,\n// porque \"1.250.000\" y \"1,250,000.00\" confunden a los modelos pequeños.\nconst texto = String($input.first().json.text ?? '');\nif (texto.trim().length < 20) {\n  throw new Error('El PDF no tiene texto que se pueda leer. ¿Es una imagen escaneada? Este flujo lee PDF con texto.');\n}\n\nconst monto = { type: 'string', description: 'Copiado exactamente como aparece, con sus puntos y comas' };\nconst schema = {\n  type: 'object',\n  properties: {\n    proveedor_nombre: { type: 'string' },\n    proveedor_nit: { type: 'string' },\n    numero_factura: { type: 'string' },\n    fecha: { type: 'string', description: 'AAAA-MM-DD' },\n    lineas: {\n      type: 'array',\n      items: {\n        type: 'object',\n        properties: {\n          codigo: { type: 'string' },\n          descripcion: { type: 'string' },\n          cantidad: { type: 'integer' },\n          precio_unitario: monto,\n          total_linea: monto,\n        },\n        required: ['codigo', 'descripcion', 'cantidad', 'precio_unitario', 'total_linea'],\n      },\n    },\n    subtotal: monto,\n    iva: monto,\n    total: monto,\n  },\n  required: ['proveedor_nombre', 'proveedor_nit', 'numero_factura', 'fecha', 'lineas', 'subtotal', 'iva', 'total'],\n};\n\nreturn [{\n  json: {\n    peticion: {\n      temperature: 0,\n      response_format: { type: 'json_schema', json_schema: { name: 'factura', schema } },\n      messages: [\n        { role: 'system', content: \"Extraes datos de facturas que los proveedores le envían a una tienda de ropa en Colombia (AM Shop). Responde solo con JSON que cumpla el esquema.\\nReglas:\\n- proveedor_nombre y proveedor_nit son de quien EMITE y vende (aparece arriba de la factura). Nunca uses los datos del cliente AM Shop.\\n- numero_factura: el número de la factura tal como aparece, por ejemplo TN-1043 o CA-00311.\\n- fecha: la fecha de expedición o emisión, en formato AAAA-MM-DD. Ignora la fecha de vencimiento.\\n- lineas: una por cada producto facturado, en el mismo orden. codigo es la referencia o código del producto tal como aparece; si la línea no trae código, deja \\\"\\\". cantidad es el número de unidades: es el número entero que va justo antes del precio unitario. Los números que hacen parte de la descripción, como la talla, no son la cantidad.\\n  Ejemplo de línea: \\\"ZAP-CLA-38-CAF Zapato clásico café 38 2 95.000 190.000\\\" → codigo \\\"ZAP-CLA-38-CAF\\\", descripcion \\\"Zapato clásico café 38\\\", cantidad 2, precio_unitario \\\"95.000\\\", total_linea \\\"190.000\\\".\\n- precio_unitario, total_linea, subtotal, iva y total: cópialos exactamente como aparecen, con sus puntos y comas, sin hacer cálculos. Si no hay IVA escribe \\\"0\\\". Si no hay subtotal escribe \\\"\\\".\\n- No inventes datos que no estén en el texto.\" },\n        { role: 'user', content: 'Texto de la factura:\\n\\n' + texto },\n      ],\n    },\n  },\n}];"
+      }
+    },
+    {
+      "id": "fa0c001-0000-4000-8000-000000000005",
+      "name": "Leer con IA",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.LLM_BASE_URL }}/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.LLM_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ...$json.peticion, model: $env.LLM_MODEL }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "notes": "Cualquier API compatible con OpenAI: Ollama local (gratis) por defecto. Se cambia en .env con LLM_BASE_URL, LLM_MODEL y LLM_API_KEY."
+    },
+    {
+      "id": "fa0c001-0000-4000-8000-000000000006",
+      "name": "Normalizar factura",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        100
+      ],
+      "parameters": {
+        "jsCode": "// Convierte la respuesta de la IA en números de verdad. Acepta montos colombianos (1.250.000,50)\n// y en formato inglés (1,250,000.50).\nfunction monto(v) {\n  if (typeof v === 'number') return v;\n  let s = String(v ?? '').replace(/[^\\d.,-]/g, '');\n  if (!/\\d/.test(s)) return null;\n  const punto = s.lastIndexOf('.');\n  const coma = s.lastIndexOf(',');\n  if (punto >= 0 && coma >= 0) {\n    const decimal = punto > coma ? '.' : ',';\n    s = s.split(decimal === '.' ? ',' : '.').join('').replace(decimal, '.');\n  } else if (punto >= 0 || coma >= 0) {\n    const sep = punto >= 0 ? '.' : ',';\n    const partes = s.split(sep);\n    // Un solo separador seguido de 3 cifras es de miles (45.000); con 1 o 2 cifras es decimal (45,5).\n    s = partes.length > 2 || partes[1].length === 3 ? partes.join('') : partes.join('.');\n  }\n  const n = Number(s);\n  return Number.isFinite(n) ? n : null;\n}\n\nconst respuesta = $input.first().json;\nconst crudo = respuesta.choices?.[0]?.message?.content;\nlet d;\ntry {\n  d = JSON.parse(crudo);\n} catch {\n  throw new Error('La IA no devolvió JSON válido: ' + String(crudo).slice(0, 200));\n}\n\nconst lineas = (Array.isArray(d.lineas) ? d.lineas : []).map((l) => ({\n  codigo: String(l.codigo ?? '').toUpperCase().replace(/\\s+/g, ''),\n  descripcion: String(l.descripcion ?? '').trim(),\n  cantidad: Number(l.cantidad),\n  precioUnitario: monto(l.precio_unitario),\n  totalLinea: monto(l.total_linea),\n}));\nconst iva = monto(d.iva) ?? 0;\nconst total = monto(d.total);\nconst subtotal = monto(d.subtotal) ?? (total === null ? null : total - iva);\n\nreturn [{\n  json: {\n    factura: {\n      proveedor: { nombre: String(d.proveedor_nombre ?? '').trim(), nit: String(d.proveedor_nit ?? '').trim() },\n      numero: String(d.numero_factura ?? '').trim().toUpperCase(),\n      fecha: String(d.fecha ?? '').trim(),\n      lineas,\n      subtotal,\n      iva,\n      total,\n    },\n    modelo: respuesta.model ?? null,\n  },\n}];"
+      }
+    }
+  ],
+  "connections": {
+    "Recibir PDF por API": {
+      "main": [
+        [
+          {
+            "node": "Extraer texto del PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Llamado desde otro flujo": {
+      "main": [
+        [
+          {
+            "node": "Extraer texto del PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer texto del PDF": {
+      "main": [
+        [
+          {
+            "node": "Preparar petición a la IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar petición a la IA": {
+      "main": [
+        [
+          {
+            "node": "Leer con IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer con IA": {
+      "main": [
+        [
+          {
+            "node": "Normalizar factura",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Bogota",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "active": false
+}

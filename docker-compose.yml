@@ -15,5 +15,17 @@ services:
       - n8n_data:/home/node/.n8n
       - ./workflows:/workflows:ro
 
+  # LLM local y gratis que lee las facturas. n8n le habla por la API compatible con OpenAI,
+  # así que cambiar a otro proveedor es solo cambiar LLM_BASE_URL, LLM_MODEL y LLM_API_KEY en .env.
+  ollama:
+    image: ollama/ollama:0.12.6
+    container_name: amshop-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
 volumes:
   n8n_data:
+  ollama_data:

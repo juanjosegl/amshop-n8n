@@ -1,0 +1,722 @@
+[
+  {
+    "archivo": "nevado-1.pdf",
+    "proveedor": {
+      "nombre": "Textiles Nevado del Puracé S.A.S.",
+      "nit": "901.482.337-5"
+    },
+    "numero": "TN-1040",
+    "fecha": "2026-11-03",
+    "lineas": [
+      {
+        "codigo": "CAM-BAS-S-BLA",
+        "descripcion": "Camiseta básica cuello redondo blanca S",
+        "cantidad": 15,
+        "precio_unitario": 24000,
+        "total_linea": 360000,
+        "sku": "CAM-BAS-S-BLA"
+      },
+      {
+        "codigo": "JEA-SLM-34-NEG",
+        "descripcion": "Jean slim fit negro talla 34",
+        "cantidad": 5,
+        "precio_unitario": 64000,
+        "total_linea": 320000,
+        "sku": "JEA-SLM-34-NEG"
+      }
+    ],
+    "subtotal": 680000,
+    "iva": 129200,
+    "total": 809200,
+    "esperado": "aplicar",
+    "motivo": ""
+  },
+  {
+    "archivo": "nevado-2.pdf",
+    "proveedor": {
+      "nombre": "Textiles Nevado del Puracé S.A.S.",
+      "nit": "901.482.337-5"
+    },
+    "numero": "TN-1047",
+    "fecha": "2026-11-06",
+    "lineas": [
+      {
+        "codigo": "CHA-BOM-M-NEG",
+        "descripcion": "Chaqueta bomber ligera negra M",
+        "cantidad": 20,
+        "precio_unitario": 97000,
+        "total_linea": 1940000,
+        "sku": "CHA-BOM-M-NEG"
+      },
+      {
+        "codigo": "JEA-SLM-32-AZU",
+        "descripcion": "Jean slim fit azul talla 32",
+        "cantidad": 10,
+        "precio_unitario": 64000,
+        "total_linea": 640000,
+        "sku": "JEA-SLM-32-AZU"
+      },
+      {
+        "codigo": "JEA-SLM-34-NEG",
+        "descripcion": "Jean slim fit negro talla 34",
+        "cantidad": 3,
+        "precio_unitario": 64000,
+        "total_linea": 192000,
+        "sku": "JEA-SLM-34-NEG"
+      }
+    ],
+    "subtotal": 2772000,
+    "iva": 526680,
+    "total": 3298680,
+    "esperado": "aplicar",
+    "motivo": ""
+  },
+  {
+    "archivo": "nevado-3.pdf",
+    "proveedor": {
+      "nombre": "Textiles Nevado del Puracé S.A.S.",
+      "nit": "901.482.337-5"
+    },
+    "numero": "TN-1054",
+    "fecha": "2026-11-09",
+    "lineas": [
+      {
+        "codigo": "CHA-JEA-M-AZU",
+        "descripcion": "Chaqueta de jean clásica azul M",
+        "cantidad": 20,
+        "precio_unitario": 81000,
+        "total_linea": 1620000,
+        "sku": "CHA-JEA-M-AZU"
+      },
+      {
+        "codigo": "CAM-BAS-M-GRI",
+        "descripcion": "Camiseta básica cuello redondo gris M",
+        "cantidad": 3,
+        "precio_unitario": 24000,
+        "total_linea": 72000,
+        "sku": "CAM-BAS-M-GRI"
+      },
+      {
+        "codigo": "CHA-BOM-L-AZU",
+        "descripcion": "Chaqueta bomber ligera azul L",
+        "cantidad": 15,
+        "precio_unitario": 97000,
+        "total_linea": 1455000,
+        "sku": "CHA-BOM-L-AZU"
+      },
+      {
+        "codigo": "JEA-SLM-30-AZU",
+        "descripcion": "Jean slim fit azul talla 30",
+        "cantidad": 4,
+        "precio_unitario": 64000,
+        "total_linea": 256000,
+        "sku": "JEA-SLM-30-AZU"
+      }
+    ],
+    "subtotal": 3403000,
+    "iva": 646570,
+    "total": 4049570,
+    "esperado": "aplicar",
+    "motivo": ""
+  },
+  {
+    "archivo": "nevado-4.pdf",
+    "proveedor": {
+      "nombre": "Textiles Nevado del Puracé S.A.S.",
+      "nit": "901.482.337-5"
+    },
+    "numero": "TN-1061",
+    "fecha": "2026-11-12",
+    "lineas": [
+      {
+        "codigo": "JEA-SLM-34-NEG",
+        "descripcion": "Jean slim fit negro talla 34",
+        "cantidad": 3,
+        "precio_unitario": 64000,
+        "total_linea": 192000,
+        "sku": "JEA-SLM-34-NEG"
+      },
+      {
+        "codigo": "CAM-OVR-M-NEG",
+        "descripcion": "Camiseta oversize algodón orgánico negra M",
+        "cantidad": 6,
+        "precio_unitario": 36000,
+        "total_linea": 216000,
+        "sku": "CAM-OVR-M-NEG"
+      },
+      {
+        "codigo": "CHA-JEA-S-AZU",
+        "descripcion": "Chaqueta de jean clásica azul S",
+        "cantidad": 10,
+        "precio_unitario": 81000,
+        "total_linea": 810000,
+        "sku": "CHA-JEA-S-AZU"
+      },
+      {
+        "codigo": "CAM-OVR-S-NEG",
+        "descripcion": "Camiseta oversize algodón orgánico negra S",
+        "cantidad": 4,
+        "precio_unitario": 36000,
+        "total_linea": 144000,
+        "sku": "CAM-OVR-S-NEG"
+      },
+      {
+        "codigo": "PAN-CAR-L-BEI",
+        "descripcion": "Pantalón cargo utilitario beige L",
+        "cantidad": 15,
+        "precio_unitario": 72000,
+        "total_linea": 1080000,
+        "sku": "PAN-CAR-L-BEI"
+      },
+      {
+        "codigo": "CAM-POL-M-AZU",
+        "descripcion": "Camiseta polo piqué azul M",
+        "cantidad": 12,
+        "precio_unitario": 39000,
+        "total_linea": 468000,
+        "sku": "CAM-POL-M-AZU"
+      }
+    ],
+    "subtotal": 2910000,
+    "iva": 552900,
+    "total": 3462900,
+    "esperado": "revisar",
+    "motivo": "trae un producto que no existe en el catálogo"
+  },
+  {
+    "archivo": "nevado-5.pdf",
+    "proveedor": {
+      "nombre": "Textiles Nevado del Puracé S.A.S.",
+      "nit": "901.482.337-5"
+    },
+    "numero": "TN-1068",
+    "fecha": "2026-11-15",
+    "lineas": [
+      {
+        "codigo": "CAM-OVR-L-BLA",
+        "descripcion": "Camiseta oversize algodón orgánico blanca L",
+        "cantidad": 10,
+        "precio_unitario": 36000,
+        "total_linea": 360000,
+        "sku": "CAM-OVR-L-BLA"
+      },
+      {
+        "codigo": "CAM-OVR-S-NEG",
+        "descripcion": "Camiseta oversize algodón orgánico negra S",
+        "cantidad": 12,
+        "precio_unitario": 36000,
+        "total_linea": 432000,
+        "sku": "CAM-OVR-S-NEG"
+      }
+    ],
+    "subtotal": 792000,
+    "iva": 150480,
+    "total": 942480,
+    "esperado": "aplicar",
+    "motivo": ""
+  },
+  {
+    "archivo": "nevado-6.pdf",
+    "proveedor": {
+      "nombre": "Textiles Nevado del Puracé S.A.S.",
+      "nit": "901.482.337-5"
+    },
+    "numero": "TN-1075",
+    "fecha": "2026-11-18",
+    "lineas": [
+      {
+        "codigo": "JEA-SLM-30-AZU",
+        "descripcion": "Jean slim fit azul talla 30",
+        "cantidad": 20,
+        "precio_unitario": 64000,
+        "total_linea": 1280000,
+        "sku": "JEA-SLM-30-AZU"
+      },
+      {
+        "codigo": "JEA-SLM-34-NEG",
+        "descripcion": "Jean slim fit negro talla 34",
+        "cantidad": 20,
+        "precio_unitario": 64000,
+        "total_linea": 1280000,
+        "sku": "JEA-SLM-34-NEG"
+      },
+      {
+        "codigo": "PAN-CAR-L-BEI",
+        "descripcion": "Pantalón cargo utilitario beige L",
+        "cantidad": 3,
+        "precio_unitario": 72000,
+        "total_linea": 216000,
+        "sku": "PAN-CAR-L-BEI"
+      }
+    ],
+    "subtotal": 2776000,
+    "iva": 527440,
+    "total": 3303440,
+    "esperado": "aplicar",
+    "motivo": ""
+  },
+  {
+    "archivo": "nevado-7.pdf",
+    "proveedor": {
+      "nombre": "Textiles Nevado del Puracé S.A.S.",
+      "nit": "901.482.337-5"
+    },
+    "numero": "TN-1082",
+    "fecha": "2026-11-21",
+    "lineas": [
+      {
+        "codigo": "JEA-SLM-30-AZU",
+        "descripcion": "Jean slim fit azul talla 30",
+        "cantidad": 24,
+        "precio_unitario": 64000,
+        "total_linea": 1536000,
+        "sku": "JEA-SLM-30-AZU"
+      },
+      {
+        "codigo": "CAM-OVR-L-BLA",
+        "descripcion": "Camiseta oversize algodón orgánico blanca L",
+        "cantidad": 24,
+        "precio_unitario": 36000,
+        "total_linea": 864000,
+        "sku": "CAM-OVR-L-BLA"
+      },
+      {
+        "codigo": "CHA-JEA-S-AZU",
+        "descripcion": "Chaqueta de jean clásica azul S",
+        "cantidad": 20,
+        "precio_unitario": 81000,
+        "total_linea": 1620000,
+        "sku": "CHA-JEA-S-AZU"
+      },
+      {
+        "codigo": "CAM-OVR-M-NEG",
+        "descripcion": "Camiseta oversize algodón orgánico negra M",
+        "cantidad": 12,
+        "precio_unitario": 36000,
+        "total_linea": 432000,
+        "sku": "CAM-OVR-M-NEG"
+      }
+    ],
+    "subtotal": 4452000,
+    "iva": 845880,
+    "total": 5297880,
+    "esperado": "aplicar",
+    "motivo": ""
+  },
+  {
+    "archivo": "nevado-8.pdf",
+    "proveedor": {
+      "nombre": "Textiles Nevado del Puracé S.A.S.",
+      "nit": "901.482.337-5"
+    },
+    "numero": "TN-1089",
+    "fecha": "2026-11-24",
+    "lineas": [
+      {
+        "codigo": "PAN-CAR-M-VER",
+        "descripcion": "Pantalón cargo utilitario verde M",
+        "cantidad": 10,
+        "precio_unitario": 72000,
+        "total_linea": 720000,
+        "sku": "PAN-CAR-M-VER"
+      },
+      {
+        "codigo": "PAN-CAR-L-BEI",
+        "descripcion": "Pantalón cargo utilitario beige L",
+        "cantidad": 20,
+        "precio_unitario": 72000,
+        "total_linea": 1440000,
+        "sku": "PAN-CAR-L-BEI"
+      },
+      {
+        "codigo": "CHA-JEA-S-AZU",
+        "descripcion": "Chaqueta de jean clásica azul S",
+        "cantidad": 15,
+        "precio_unitario": 81000,
+        "total_linea": 1215000,
+        "sku": "CHA-JEA-S-AZU"
+      },
+      {
+        "codigo": "JEA-SLM-34-NEG",
+        "descripcion": "Jean slim fit negro talla 34",
+        "cantidad": 20,
+        "precio_unitario": 64000,
+        "total_linea": 1280000,
+        "sku": "JEA-SLM-34-NEG"
+      },
+      {
+        "codigo": "CAM-OVR-S-NEG",
+        "descripcion": "Camiseta oversize algodón orgánico negra S",
+        "cantidad": 20,
+        "precio_unitario": 36000,
+        "total_linea": 720000,
+        "sku": "CAM-OVR-S-NEG"
+      }
+    ],
+    "subtotal": 5375000,
+    "iva": 1021250,
+    "total": 6396250,
+    "esperado": "aplicar",
+    "motivo": ""
+  },
+  {
+    "archivo": "andino-1.pdf",
+    "proveedor": {
+      "nombre": "Calzado Andino del Sur Ltda.",
+      "nit": "900318045-1"
+    },
+    "numero": "CA-00311",
+    "fecha": "2026-11-02",
+    "lineas": [
+      {
+        "codigo": "TEN-RUN-41-GRI",
+        "descripcion": "Tenis running performance gris 41",
+        "cantidad": 8,
+        "precio_unitario": 138000,
+        "total_linea": 1104000,
+        "sku": "TEN-RUN-41-GRI"
+      }
+    ],
+    "subtotal": 1104000,
+    "iva": 209760,
+    "total": 1313760,
+    "esperado": "aplicar",
+    "motivo": ""
+  },
+  {
+    "archivo": "andino-2.pdf",
+    "proveedor": {
+      "nombre": "Calzado Andino del Sur Ltda.",
+      "nit": "900318045-1"
+    },
+    "numero": "CA-00315",
+    "fecha": "2026-11-06",
+    "lineas": [
+      {
+        "codigo": "TEN-RUN-40-NEG",
+        "descripcion": "Tenis running performance negro 40",
+        "cantidad": 24,
+        "precio_unitario": 138000,
+        "total_linea": 3312000,
+        "sku": "TEN-RUN-40-NEG"
+      },
+      {
+        "codigo": "TEN-RUN-41-GRI",
+        "descripcion": "Tenis running performance gris 41",
+        "cantidad": 15,
+        "precio_unitario": 138000,
+        "total_linea": 2070000,
+        "sku": "TEN-RUN-41-GRI"
+      }
+    ],
+    "subtotal": 5382000,
+    "iva": 1022580,
+    "total": 6404580,
+    "esperado": "aplicar",
+    "motivo": ""
+  },
+  {
+    "archivo": "andino-3.pdf",
+    "proveedor": {
+      "nombre": "Calzado Andino del Sur Ltda.",
+      "nit": "900318045-1"
+    },
+    "numero": "CA-00319",
+    "fecha": "2026-11-10",
+    "lineas": [
+      {
+        "codigo": "TEN-RUN-40-NEG",
+        "descripcion": "Tenis running performance negro 40",
+        "cantidad": 24,
+        "precio_unitario": 138000,
+        "total_linea": 3312000,
+        "sku": "TEN-RUN-40-NEG"
+      },
+      {
+        "codigo": "TEN-RUN-41-GRI",
+        "descripcion": "Tenis running performance gris 41",
+        "cantidad": 10,
+        "precio_unitario": 138000,
+        "total_linea": 1380000,
+        "sku": "TEN-RUN-41-GRI"
+      },
+      {
+        "codigo": "TEN-URB-39-BLA",
+        "descripcion": "Tenis urbanos blancos 39",
+        "cantidad": 24,
+        "precio_unitario": 116000,
+        "total_linea": 2784000,
+        "sku": "TEN-URB-39-BLA"
+      }
+    ],
+    "subtotal": 7576000,
+    "iva": 1420440,
+    "total": 8896440,
+    "esperado": "revisar",
+    "motivo": "el subtotal impreso no cuadra con las líneas"
+  },
+  {
+    "archivo": "andino-4.pdf",
+    "proveedor": {
+      "nombre": "Calzado Andino del Sur Ltda.",
+      "nit": "900318045-1"
+    },
+    "numero": "CA-00323",
+    "fecha": "2026-11-14",
+    "lineas": [
+      {
+        "codigo": "TEN-URB-39-BLA",
+        "descripcion": "Tenis urbanos blancos 39",
+        "cantidad": 8,
+        "precio_unitario": 116000,
+        "total_linea": 928000,
+        "sku": "TEN-URB-39-BLA"
+      }
+    ],
+    "subtotal": 928000,
+    "iva": 176320,
+    "total": 1104320,
+    "esperado": "aplicar",
+    "motivo": ""
+  },
+  {
+    "archivo": "andino-5.pdf",
+    "proveedor": {
+      "nombre": "Calzado Andino del Sur Ltda.",
+      "nit": "900318045-1"
+    },
+    "numero": "CA-00327",
+    "fecha": "2026-11-18",
+    "lineas": [
+      {
+        "codigo": "TEN-URB-40-BLA",
+        "descripcion": "Tenis urbanos blancos 40",
+        "cantidad": 4,
+        "precio_unitario": 116000,
+        "total_linea": 464000,
+        "sku": "TEN-URB-40-BLA"
+      },
+      {
+        "codigo": "TEN-RUN-40-NEG",
+        "descripcion": "Tenis running performance negro 40",
+        "cantidad": 8,
+        "precio_unitario": 138000,
+        "total_linea": 1104000,
+        "sku": "TEN-RUN-40-NEG"
+      }
+    ],
+    "subtotal": 1568000,
+    "iva": 297920,
+    "total": 1865920,
+    "esperado": "aplicar",
+    "motivo": ""
+  },
+  {
+    "archivo": "andino-6.pdf",
+    "proveedor": {
+      "nombre": "Calzado Andino del Sur Ltda.",
+      "nit": "900318045-1"
+    },
+    "numero": "CA-00331",
+    "fecha": "2026-11-22",
+    "lineas": [
+      {
+        "codigo": "TEN-URB-39-BLA",
+        "descripcion": "Tenis urbanos blancos 39",
+        "cantidad": 20,
+        "precio_unitario": 116000,
+        "total_linea": 2320000,
+        "sku": "TEN-URB-39-BLA"
+      },
+      {
+        "codigo": "TEN-RUN-41-GRI",
+        "descripcion": "Tenis running performance gris 41",
+        "cantidad": 4,
+        "precio_unitario": 138000,
+        "total_linea": 552000,
+        "sku": "TEN-RUN-41-GRI"
+      },
+      {
+        "codigo": "TEN-RUN-40-NEG",
+        "descripcion": "Tenis running performance negro 40",
+        "cantidad": 4,
+        "precio_unitario": 138000,
+        "total_linea": 552000,
+        "sku": "TEN-RUN-40-NEG"
+      },
+      {
+        "codigo": "TEN-URB-42-BLA",
+        "descripcion": "Tenis urbanos blancos 42",
+        "cantidad": 12,
+        "precio_unitario": 116000,
+        "total_linea": 1392000,
+        "sku": "TEN-URB-42-BLA"
+      }
+    ],
+    "subtotal": 4816000,
+    "iva": 915040,
+    "total": 5731040,
+    "esperado": "revisar",
+    "motivo": "trae una talla que no existe en el catálogo"
+  },
+  {
+    "archivo": "andino-7.pdf",
+    "proveedor": {
+      "nombre": "Calzado Andino del Sur Ltda.",
+      "nit": "900318045-1"
+    },
+    "numero": "CA-00335",
+    "fecha": "2026-11-26",
+    "lineas": [
+      {
+        "codigo": "TEN-RUN-40-NEG",
+        "descripcion": "Tenis running performance negro 40",
+        "cantidad": 10,
+        "precio_unitario": 138000,
+        "total_linea": 1380000,
+        "sku": "TEN-RUN-40-NEG"
+      }
+    ],
+    "subtotal": 1380000,
+    "iva": 262200,
+    "total": 1642200,
+    "esperado": "aplicar",
+    "motivo": ""
+  },
+  {
+    "archivo": "pacifico-1.pdf",
+    "proveedor": {
+      "nombre": "Accesorios Pacífico",
+      "nit": "1.061.774.220-3"
+    },
+    "numero": "AP-0087",
+    "fecha": "2026-11-05",
+    "lineas": [
+      {
+        "codigo": "",
+        "descripcion": "Gorra snapback negra, talla única",
+        "cantidad": 15,
+        "precio_unitario": 22500,
+        "total_linea": 337500,
+        "sku": "ACC-GOR-UNI-NEG"
+      }
+    ],
+    "subtotal": 337500,
+    "iva": 0,
+    "total": 337500,
+    "esperado": "revisar",
+    "motivo": "las líneas no traen código; el flujo propone el producto y una persona confirma"
+  },
+  {
+    "archivo": "pacifico-2.pdf",
+    "proveedor": {
+      "nombre": "Accesorios Pacífico",
+      "nit": "1.061.774.220-3"
+    },
+    "numero": "AP-0090",
+    "fecha": "2026-11-10",
+    "lineas": [
+      {
+        "codigo": "",
+        "descripcion": "Mochila urbana impermeable gris",
+        "cantidad": 12,
+        "precio_unitario": 51000,
+        "total_linea": 612000,
+        "sku": "ACC-MOC-UNI-GRI"
+      },
+      {
+        "codigo": "",
+        "descripcion": "Gorra snapback negra, talla única",
+        "cantidad": 15,
+        "precio_unitario": 22500,
+        "total_linea": 337500,
+        "sku": "ACC-GOR-UNI-NEG"
+      }
+    ],
+    "subtotal": 949500,
+    "iva": 0,
+    "total": 949500,
+    "esperado": "revisar",
+    "motivo": "las líneas no traen código; el flujo propone el producto y una persona confirma"
+  },
+  {
+    "archivo": "pacifico-3.pdf",
+    "proveedor": {
+      "nombre": "Accesorios Pacífico",
+      "nit": "1.061.774.220-3"
+    },
+    "numero": "AP-0093",
+    "fecha": "2026-11-15",
+    "lineas": [
+      {
+        "codigo": "",
+        "descripcion": "Mochila urbana impermeable gris",
+        "cantidad": 6,
+        "precio_unitario": 51000,
+        "total_linea": 306000,
+        "sku": "ACC-MOC-UNI-GRI"
+      }
+    ],
+    "subtotal": 306000,
+    "iva": 0,
+    "total": 306000,
+    "esperado": "revisar",
+    "motivo": "las líneas no traen código; el flujo propone el producto y una persona confirma"
+  },
+  {
+    "archivo": "pacifico-4.pdf",
+    "proveedor": {
+      "nombre": "Accesorios Pacífico",
+      "nit": "1.061.774.220-3"
+    },
+    "numero": "AP-0096",
+    "fecha": "2026-11-20",
+    "lineas": [
+      {
+        "codigo": "",
+        "descripcion": "Mochila urbana impermeable gris",
+        "cantidad": 15,
+        "precio_unitario": 51000,
+        "total_linea": 765000,
+        "sku": "ACC-MOC-UNI-GRI"
+      },
+      {
+        "codigo": "",
+        "descripcion": "Gorra snapback negra, talla única",
+        "cantidad": 8,
+        "precio_unitario": 22500,
+        "total_linea": 180000,
+        "sku": "ACC-GOR-UNI-NEG"
+      }
+    ],
+    "subtotal": 945000,
+    "iva": 0,
+    "total": 945000,
+    "esperado": "revisar",
+    "motivo": "las líneas no traen código; el flujo propone el producto y una persona confirma"
+  },
+  {
+    "archivo": "pacifico-5.pdf",
+    "proveedor": {
+      "nombre": "Accesorios Pacífico",
+      "nit": "1.061.774.220-3"
+    },
+    "numero": "AP-0099",
+    "fecha": "2026-11-25",
+    "lineas": [
+      {
+        "codigo": "",
+        "descripcion": "Mochila urbana impermeable gris",
+        "cantidad": 5,
+        "precio_unitario": 51000,
+        "total_linea": 255000,
+        "sku": "ACC-MOC-UNI-GRI"
+      }
+    ],
+    "subtotal": 255000,
+    "iva": 0,
+    "total": 255000,
+    "esperado": "revisar",
+    "motivo": "las líneas no traen código; el flujo propone el producto y una persona confirma"
+  }
+]

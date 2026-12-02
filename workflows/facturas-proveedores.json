@@ -1,0 +1,548 @@
+{
+  "id": "AmsFacturasProv1",
+  "name": "AM Shop · Facturas de proveedores",
+  "nodes": [
+    {
+      "id": "fa0c002-0000-4000-8000-000000000001",
+      "name": "Formulario: cargar factura",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        200
+      ],
+      "webhookId": "6d0f3b0e-2a51-4c1e-9a77-1f6a3c2b9e00",
+      "parameters": {
+        "formTitle": "Cargar factura de proveedor",
+        "formDescription": "Sube el PDF de la factura. La IA lee los productos y las cantidades, el flujo los compara con el catálogo de AM Shop y suma el stock. Si algo no cuadra, te muestra qué y te pide aprobarla antes de tocar el inventario. Leerla tarda cerca de un minuto.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Factura (PDF)",
+              "fieldName": "factura",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".pdf",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "path": "factura-proveedor",
+          "buttonLabel": "Procesar factura",
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000002",
+      "name": "Leer factura con IA",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        200
+      ],
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "AmsFacturaLeer01",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {}
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000003",
+      "name": "Iniciar sesión en la API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.AMSHOP_API_URL }}/auth/login",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ email: $env.AMSHOP_ADMIN_EMAIL, password: $env.AMSHOP_ADMIN_PASSWORD }) }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "notes": "Timeout de 90 s y 3 intentos: el plan gratis de Render tarda hasta 60 s en despertar."
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000004",
+      "name": "Consultar catálogo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "parameters": {
+        "url": "={{ $env.AMSHOP_API_URL }}/products",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "100"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "notes": "shortcut: solo los primeros 100 productos activos (la API no deja pedir más por página). Una línea de un producto fuera de esa página pide revisión, nunca suma de más. Si el catálogo pasa de 100, activar la paginación de este nodo."
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000005",
+      "name": "Validar y emparejar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        100
+      ],
+      "parameters": {
+        "jsCode": "// La IA solo lee; estas reglas deciden. Una factura se aplica sola únicamente si todo cuadra:\n// cada línea existe en el catálogo por su código y las cuentas de la factura dan.\nconst factura = $('Leer factura con IA').first().json.factura;\nconst registro = $getWorkflowStaticData('global');\nregistro.facturas = registro.facturas ?? {};\n\nconst variantes = $input.all().flatMap((i) => (i.json.variants ?? []).map((v) => ({\n  id: v.id,\n  sku: String(v.sku).toUpperCase(),\n  producto: i.json.name,\n  atributos: Object.values(v.attributes ?? {}).join(' / '),\n})));\n\n// Palabras sin tildes ni plurales y sin la vocal final, para que \"negra\" y \"Negro\" coincidan.\nconst norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\nconst raiz = (w) => (w.length > 3 ? w.replace(/(es|s)$/, '').replace(/[ao]$/, '') : w);\nconst palabras = (s) => new Set(norm(s).split(/[^a-z0-9]+/).filter(Boolean).map(raiz));\n\n// Para una línea sin código conocido, propone la variante cuyas palabras (producto + color + talla)\n// aparecen en la descripción. Solo si hay una única mejor opción con al menos el 75 % de las palabras.\nfunction sugerir(descripcion) {\n  const desc = palabras(descripcion);\n  const puntajes = variantes\n    .map((v) => {\n      const p = palabras(v.producto + ' ' + v.atributos);\n      return { v, puntaje: [...p].filter((w) => desc.has(w)).length / p.size };\n    })\n    .sort((a, b) => b.puntaje - a.puntaje);\n  const [mejor, segundo] = puntajes;\n  if (!mejor || mejor.puntaje < 0.75 || (segundo && segundo.puntaje === mejor.puntaje)) return null;\n  return mejor.v;\n}\n\nconst cerca = (a, b) => a !== null && b !== null && Math.abs(a - b) <= Math.max(1, Math.abs(b) * 0.005);\nconst pesos = (n) => (n === null ? '?' : '$' + Math.round(n).toLocaleString('es-CO'));\nconst problemas = [];\n\nif (!factura.numero) problemas.push('No encontré el número de la factura.');\nif (factura.lineas.length === 0) problemas.push('No encontré productos en la factura.');\n\nconst lineas = factura.lineas.map((l, i) => {\n  const n = i + 1;\n  if (!Number.isInteger(l.cantidad) || l.cantidad <= 0) problemas.push(`Línea ${n}: la cantidad \"${l.cantidad}\" no es válida.`);\n  if (!cerca(l.cantidad * l.precioUnitario, l.totalLinea)) {\n    problemas.push(`Línea ${n}: ${l.cantidad} × ${pesos(l.precioUnitario)} no da ${pesos(l.totalLinea)}.`);\n  }\n  const porCodigo = l.codigo ? variantes.find((v) => v.sku === l.codigo) : null;\n  const variante = porCodigo ?? sugerir(l.descripcion);\n  const coincidencia = porCodigo ? 'codigo' : variante ? 'sugerida' : 'ninguna';\n  if (coincidencia === 'sugerida') problemas.push(`Línea ${n}: \"${l.descripcion}\" no trae un código de AM Shop. Propongo ${variante.sku} (${variante.producto}); confírmalo.`);\n  if (coincidencia === 'ninguna') problemas.push(`Línea ${n}: ${l.codigo || '\"' + l.descripcion + '\"'} no existe en el catálogo. Créalo en el panel y vuelve a cargar la factura, o súmalo a mano.`);\n  return { n, ...l, coincidencia, variantId: variante?.id ?? null, sku: variante?.sku ?? null, producto: variante ? `${variante.producto} (${variante.atributos})` : null };\n});\n\nconst sumaLineas = factura.lineas.reduce((s, l) => s + (l.totalLinea ?? 0), 0);\nif (factura.lineas.length && !cerca(sumaLineas, factura.subtotal)) problemas.push(`La suma de las líneas da ${pesos(sumaLineas)}, pero el subtotal dice ${pesos(factura.subtotal)}.`);\nif (!cerca(factura.subtotal + factura.iva, factura.total)) problemas.push(`Subtotal ${pesos(factura.subtotal)} + IVA ${pesos(factura.iva)} no da el total ${pesos(factura.total)}.`);\n\n// Una misma factura no puede sumar stock dos veces: la clave es el NIT (o el nombre) del proveedor + el número.\nconst clave = (factura.proveedor.nit.replace(/\\D/g, '') || norm(factura.proveedor.nombre)) + '|' + factura.numero;\nconst previa = registro.facturas[clave];\nconst estado = previa ? 'duplicada' : problemas.length ? 'revisar' : 'aplicar';\n\nconst esc = (s) => String(s ?? '').replace(/[&<>\"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' })[c]);\nconst marca = { codigo: '✅', sugerida: '❔', ninguna: '❌' };\nconst resumenHtml = `<p><strong>${esc(factura.proveedor.nombre)}</strong> · factura ${esc(factura.numero)} · ${esc(factura.fecha)} · total ${pesos(factura.total)}</p>\n<table><tr><th>#</th><th>Factura</th><th>Cant.</th><th>Producto en AM Shop</th></tr>\n${lineas.map((l) => `<tr><td>${l.n}</td><td>${esc(l.codigo)} ${esc(l.descripcion)}</td><td>${l.cantidad}</td><td>${marca[l.coincidencia]} ${esc(l.sku ? l.sku + ' · ' + l.producto : 'Sin producto')}</td></tr>`).join('')}\n</table>\n<p><strong>Por qué necesita revisión:</strong></p><ul>${problemas.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>\n<p>Si apruebas, solo se suman las líneas con producto (✅ y ❔). Las que tienen ❌ no se tocan.</p>`;\n\nreturn [{ json: { estado, clave, previa: previa ?? null, factura, lineas, problemas, resumenHtml } }];"
+      }
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000006",
+      "name": "¿Qué hacer?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1200,
+        100
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 3,
+        "output": "={{ ['aplicar', 'revisar', 'duplicada'].indexOf($json.estado) }}"
+      },
+      "notes": "Salida 0: todo cuadra, se aplica sola. 1: una persona la revisa. 2: ya se había cargado."
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000007",
+      "name": "Revisar factura",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1440,
+        200
+      ],
+      "webhookId": "6d0f3b0e-2a51-4c1e-9a77-1f6a3c2b9e07",
+      "parameters": {
+        "operation": "page",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Resumen",
+              "fieldType": "html",
+              "html": "={{ $json.resumenHtml }}"
+            },
+            {
+              "fieldLabel": "¿Qué hacemos con esta factura?",
+              "fieldName": "decision",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Sumar al inventario las líneas con producto"
+                  },
+                  {
+                    "option": "Rechazar la factura"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Revisa la factura antes de tocar el inventario",
+          "buttonLabel": "Continuar"
+        }
+      }
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000008",
+      "name": "¿Aprobada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.decision }}",
+              "rightValue": "Sumar",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000009",
+      "name": "Preparar movimientos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Un movimiento de entrada por cada línea que tiene producto en AM Shop. El motivo queda en el historial del inventario.\nconst v = $('Validar y emparejar').first().json;\nconst motivo = `Factura ${v.factura.numero} · ${v.factura.proveedor.nombre}`;\nreturn v.lineas\n  .filter((l) => l.variantId)\n  .map((l) => ({ json: { variantId: l.variantId, type: 'IN', quantity: l.cantidad, reason: motivo, sku: l.sku, producto: l.producto } }));"
+      }
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000010",
+      "name": "Sumar stock",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2160,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.AMSHOP_API_URL }}/inventory/movements",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Iniciar sesión en la API').first().json.accessToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ variantId: $json.variantId, type: $json.type, quantity: $json.quantity, reason: $json.reason }) }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "notes": "Un POST /inventory/movements por línea. Si uno falla tras 3 intentos, el flujo sigue y el resumen lo reporta para sumarlo a mano."
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000011",
+      "name": "Registrar resultado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2400,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Junta lo que pasó con cada movimiento. La factura se marca como cargada si sumó al menos una línea,\n// así una segunda carga no duplica el stock; las líneas que fallaron se avisan para sumarlas a mano.\nconst v = $('Validar y emparejar').first().json;\nconst pedidos = $('Preparar movimientos').all().map((i) => i.json);\nconst respuestas = $input.all().map((i) => i.json);\nconst ok = [];\nconst fallidas = [];\npedidos.forEach((p, i) => (respuestas[i]?.id && !respuestas[i]?.error ? ok : fallidas).push(p));\n\nconst omitidas = v.lineas.filter((l) => !l.variantId);\nif (ok.length) {\n  // Se vuelve a leer: si la factura pasó por revisión, la ejecución se reanudó después de esperar el formulario.\n  const registro = $getWorkflowStaticData('global');\n  registro.facturas = registro.facturas ?? {};\n  registro.facturas[v.clave] = { fecha: new Date().toISOString(), lineas: ok.length };\n}\n\nconst unidades = ok.reduce((s, p) => s + p.quantity, 0);\nconst lista = (ps) => ps.map((p) => `• +${p.quantity} ${p.sku} · ${p.producto}`).join('\\n');\nconst partes = [\n  `📦 Factura ${v.factura.numero} de ${v.factura.proveedor.nombre}`,\n  ok.length ? `Sumé ${unidades} unidades en ${ok.length} variante(s):\\n${lista(ok)}` : 'No se sumó nada al inventario.',\n];\nif (v.estado === 'revisar') partes.push('La revisó y aprobó una persona en el formulario.');\nif (omitidas.length) partes.push(`Sin producto en AM Shop (no se sumaron): ${omitidas.map((l) => l.codigo || l.descripcion).join(', ')}`);\nif (fallidas.length) partes.push(`⚠️ Fallaron ${fallidas.length} línea(s); súmalas a mano en el panel:\\n${lista(fallidas)}`);\n\nreturn [{\n  json: {\n    mensaje: partes.join('\\n\\n'),\n    titulo: fallidas.length ? 'Factura cargada con errores' : 'Factura cargada',\n    texto: `Sumé ${unidades} unidades en ${ok.length} variante(s) de la factura ${v.factura.numero}.` +\n      (omitidas.length ? ` ${omitidas.length} línea(s) sin producto quedaron por fuera.` : '') +\n      (fallidas.length ? ` ${fallidas.length} línea(s) fallaron: revisa el aviso de Telegram.` : '') +\n      ' Te envié el resumen por Telegram.',\n  },\n}];"
+      }
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000012",
+      "name": "Avisar por Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2640,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "={{ $json.mensaje }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000013",
+      "name": "Fin: factura cargada",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        2880,
+        0
+      ],
+      "webhookId": "6d0f3b0e-2a51-4c1e-9a77-1f6a3c2b9e13",
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "={{ $('Registrar resultado').first().json.titulo }}",
+        "completionMessage": "={{ $('Registrar resultado').first().json.texto }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000014",
+      "name": "Fin: rechazada",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1920,
+        300
+      ],
+      "webhookId": "6d0f3b0e-2a51-4c1e-9a77-1f6a3c2b9e14",
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "Factura rechazada",
+        "completionMessage": "No se tocó el inventario. Si el proveedor la corrige, vuelve a cargarla.",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000015",
+      "name": "Fin: ya estaba cargada",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1440,
+        400
+      ],
+      "webhookId": "6d0f3b0e-2a51-4c1e-9a77-1f6a3c2b9e15",
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "Esta factura ya se había cargado",
+        "completionMessage": "={{ 'La factura ' + $json.factura.numero + ' de ' + $json.factura.proveedor.nombre + ' ya sumó stock el ' + new Date($json.previa.fecha).toLocaleString('es-CO', { timeZone: 'America/Bogota' }) + '. No se sumó de nuevo.' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "fa0c002-0000-4000-8000-000000000016",
+      "name": "Fin: no se pudo leer",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        480,
+        400
+      ],
+      "webhookId": "6d0f3b0e-2a51-4c1e-9a77-1f6a3c2b9e16",
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "No pude leer la factura",
+        "completionMessage": "={{ 'No se tocó el inventario. Motivo: ' + ($json.error?.message ?? $json.error ?? 'error desconocido') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Formulario: cargar factura": {
+      "main": [
+        [
+          {
+            "node": "Leer factura con IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer factura con IA": {
+      "main": [
+        [
+          {
+            "node": "Iniciar sesión en la API",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fin: no se pudo leer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Iniciar sesión en la API": {
+      "main": [
+        [
+          {
+            "node": "Consultar catálogo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar catálogo": {
+      "main": [
+        [
+          {
+            "node": "Validar y emparejar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar y emparejar": {
+      "main": [
+        [
+          {
+            "node": "¿Qué hacer?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Qué hacer?": {
+      "main": [
+        [
+          {
+            "node": "Preparar movimientos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Revisar factura",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fin: ya estaba cargada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Revisar factura": {
+      "main": [
+        [
+          {
+            "node": "¿Aprobada?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Aprobada?": {
+      "main": [
+        [
+          {
+            "node": "Preparar movimientos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fin: rechazada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar movimientos": {
+      "main": [
+        [
+          {
+            "node": "Sumar stock",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sumar stock": {
+      "main": [
+        [
+          {
+            "node": "Registrar resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar resultado": {
+      "main": [
+        [
+          {
+            "node": "Avisar por Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar por Telegram": {
+      "main": [
+        [
+          {
+            "node": "Fin: factura cargada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Bogota"
+  },
+  "active": false
+}

@@ -1,0 +1,77 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 1965 >>
+stream
+BT /F2 16 Tf 196.1 795 Td (CALZADO ANDINO DEL SUR LTDA) Tj ET
+BT /F1 9 Tf 260.2 780 Td (Nit: 900318045-1) Tj ET
+BT /F2 11 Tf 40.0 750 Td (Factura de venta N° CA-00331) Tj ET
+BT /F1 9 Tf 40.0 735 Td (Fecha: 22/11/2026) Tj ET
+BT /F1 9 Tf 160.0 735 Td (Vence: 22/12/2026) Tj ET
+BT /F1 9 Tf 320.0 750 Td (Cliente: AM SHOP S.A.S.) Tj ET
+BT /F1 9 Tf 320.0 735 Td (Nit cliente: 901555010-2) Tj ET
+40 718 m 555 718 l S
+BT /F2 9 Tf 44.0 705 Td (Código) Tj ET
+BT /F2 9 Tf 150.0 705 Td (Producto) Tj ET
+BT /F2 9 Tf 344.0 705 Td (Unidades) Tj ET
+BT /F2 9 Tf 438.0 705 Td (Precio) Tj ET
+BT /F2 9 Tf 519.5 705 Td (Importe) Tj ET
+40 698 m 555 698 l S
+BT /F1 9 Tf 44.0 684 Td (TEN-URB-39-BLA) Tj ET
+BT /F1 9 Tf 150.0 684 Td (Tenis urbanos blancos 39) Tj ET
+BT /F1 9 Tf 370.0 684 Td (20) Tj ET
+BT /F1 9 Tf 420.0 684 Td (116,000.00) Tj ET
+BT /F1 9 Tf 498.5 684 Td (2,320,000.00) Tj ET
+BT /F1 9 Tf 44.0 668 Td (TEN-RUN-41-GRI) Tj ET
+BT /F1 9 Tf 150.0 668 Td (Tenis running performance gris 41) Tj ET
+BT /F1 9 Tf 375.0 668 Td (4) Tj ET
+BT /F1 9 Tf 420.0 668 Td (138,000.00) Tj ET
+BT /F1 9 Tf 506.0 668 Td (552,000.00) Tj ET
+BT /F1 9 Tf 44.0 652 Td (TEN-RUN-40-NEG) Tj ET
+BT /F1 9 Tf 150.0 652 Td (Tenis running performance negro 40) Tj ET
+BT /F1 9 Tf 375.0 652 Td (4) Tj ET
+BT /F1 9 Tf 420.0 652 Td (138,000.00) Tj ET
+BT /F1 9 Tf 506.0 652 Td (552,000.00) Tj ET
+BT /F1 9 Tf 44.0 636 Td (TEN-URB-42-BLA) Tj ET
+BT /F1 9 Tf 150.0 636 Td (Tenis urbanos blancos 42) Tj ET
+BT /F1 9 Tf 370.0 636 Td (12) Tj ET
+BT /F1 9 Tf 420.0 636 Td (116,000.00) Tj ET
+BT /F1 9 Tf 498.5 636 Td (1,392,000.00) Tj ET
+40 626 m 555 626 l S
+BT /F1 9 Tf 429.0 610 Td (Subtotal) Tj ET
+BT /F1 9 Tf 498.5 610 Td (4,816,000.00) Tj ET
+BT /F1 9 Tf 425.0 596 Td (IVA \(19%\)) Tj ET
+BT /F1 9 Tf 506.0 596 Td (915,040.00) Tj ET
+BT /F2 9 Tf 442.5 580 Td (TOTAL) Tj ET
+BT /F2 9 Tf 498.5 580 Td (5,731,040.00) Tj ET
+BT /F1 7 Tf 40.0 90 Td (Valores en pesos colombianos \(COP\). Documento de prueba con datos ficticios.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2467
+%%EOF

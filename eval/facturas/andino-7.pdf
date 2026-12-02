@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 1269 >>
+stream
+BT /F2 16 Tf 196.1 795 Td (CALZADO ANDINO DEL SUR LTDA) Tj ET
+BT /F1 9 Tf 260.2 780 Td (Nit: 900318045-1) Tj ET
+BT /F2 11 Tf 40.0 750 Td (Factura de venta N° CA-00335) Tj ET
+BT /F1 9 Tf 40.0 735 Td (Fecha: 26/11/2026) Tj ET
+BT /F1 9 Tf 160.0 735 Td (Vence: 26/12/2026) Tj ET
+BT /F1 9 Tf 320.0 750 Td (Cliente: AM SHOP S.A.S.) Tj ET
+BT /F1 9 Tf 320.0 735 Td (Nit cliente: 901555010-2) Tj ET
+40 718 m 555 718 l S
+BT /F2 9 Tf 44.0 705 Td (Código) Tj ET
+BT /F2 9 Tf 150.0 705 Td (Producto) Tj ET
+BT /F2 9 Tf 344.0 705 Td (Unidades) Tj ET
+BT /F2 9 Tf 438.0 705 Td (Precio) Tj ET
+BT /F2 9 Tf 519.5 705 Td (Importe) Tj ET
+40 698 m 555 698 l S
+BT /F1 9 Tf 44.0 684 Td (TEN-RUN-40-NEG) Tj ET
+BT /F1 9 Tf 150.0 684 Td (Tenis running performance negro 40) Tj ET
+BT /F1 9 Tf 370.0 684 Td (10) Tj ET
+BT /F1 9 Tf 420.0 684 Td (138,000.00) Tj ET
+BT /F1 9 Tf 498.5 684 Td (1,380,000.00) Tj ET
+40 674 m 555 674 l S
+BT /F1 9 Tf 429.0 658 Td (Subtotal) Tj ET
+BT /F1 9 Tf 498.5 658 Td (1,380,000.00) Tj ET
+BT /F1 9 Tf 425.0 644 Td (IVA \(19%\)) Tj ET
+BT /F1 9 Tf 506.0 644 Td (262,200.00) Tj ET
+BT /F2 9 Tf 442.5 628 Td (TOTAL) Tj ET
+BT /F2 9 Tf 498.5 628 Td (1,642,200.00) Tj ET
+BT /F1 7 Tf 40.0 90 Td (Valores en pesos colombianos \(COP\). Documento de prueba con datos ficticios.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1771
+%%EOF
