@@ -371,7 +371,7 @@
         "operation": "completion",
         "respondWith": "text",
         "completionTitle": "No pude leer la factura",
-        "completionMessage": "={{ 'No se tocó el inventario. Motivo: ' + ($json.error?.message ?? $json.error ?? 'error desconocido') }}",
+        "completionMessage": "={{ 'No se tocó el inventario. Motivo: ' + String($json.error?.message ?? $json.error ?? 'error desconocido').replace(/ \\[line \\d+\\]$/, '') }}",
         "options": {
           "appendAttribution": false
         }

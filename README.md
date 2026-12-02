@@ -59,13 +59,13 @@ La revisó y aprobó una persona en el formulario.
 
 | Métrica | Resultado |
 |---|---|
-| Campos leídos correctamente | **328 de 340 (96,5 %)** |
-| Decisión correcta (aplicar sola o pedir revisión) | **16 de 20** |
+| Campos leídos correctamente | **336 de 340 (98,8 %)** |
+| Decisión correcta (aplicar sola o pedir revisión) | **18 de 20** |
 | Facturas con errores que sumaron stock sin revisión | **0** |
 | Productos propuestos para líneas sin código, correctos | 7 de 7 |
-| Tiempo promedio por factura | 87 s |
+| Tiempo promedio por factura | 91 s |
 
-Las 4 decisiones fallidas fueron de más cuidado, no de menos: facturas correctas que pidieron revisión porque la IA confundió una talla con la cantidad y las cuentas dejaron de dar. Antes probé `qwen2.5:3b`: fue más rápido, pero se equivocaba en códigos y cantidades en casi todas las facturas.
+Las 2 decisiones fallidas fueron de más cuidado, no de menos: facturas correctas que pidieron revisión porque la IA leyó mal una cantidad y las cuentas dejaron de dar. Decirle al modelo que la talla no es la cantidad subió los campos de 96,5 % a 98,8 % y las decisiones de 16 a 18. Antes probé `qwen2.5:3b`: fue más rápido, pero se equivocaba en códigos y cantidades en casi todas las facturas.
 
 ## Detalles de diseño
 
